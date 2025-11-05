@@ -1,0 +1,63 @@
+#include<stdio.h>
+int partition(int a[],int i,int j,int n)
+{
+    int temp=0;
+    int pivot=a[i];
+    i=0;
+    j=n-1;
+    while(i<j)
+    {
+        while(a[i]<=pivot)
+        {
+            i++;
+        }
+        while(a[j]>pivot)
+        {
+            j--;
+        }
+        if(i<j)
+        {
+            temp=a[i];
+            a[i]=a[j];
+            a[j]=temp;
+        }
+    }
+    temp=a[pivot];
+    a[pivot]=a[j];
+    a[j]=temp;
+    return j;
+}
+void quicksort(int a[],int i,int j,int n)
+{
+	int(i<j)
+	{
+		int loc=partition(a,i,j,n)
+		quicksort(a,i,loc-1);
+		quicksort(a,loc+1,j);
+	}
+}
+void printarray(int a[],int n)
+{
+	for(int i=0;i<n;i++)
+	{
+		printf("%d",a[i]);
+	}
+	printf("\n");
+}
+int main()
+{
+	int n;
+	printf("Enter the no of elements:\n");
+	scanf("%d",&n);
+	int a[n];
+	printf("Enter the %d elements in array: ",n);
+	for(int i=0;i<n;i++)
+	{
+		scanf("%d",&a[i]);
+	}
+	quicksort(a,0,n-1);
+	printf("sorted array:");
+	printarray(a,n);
+	
+	return 0;
+}

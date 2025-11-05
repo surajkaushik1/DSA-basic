@@ -1,0 +1,7 @@
+n = input("enter the vale eiter it is true or false:")
+typeof(n)
+type(n)
+if n:
+   print("it is true",j)
+else:
+    print("it is false")
